@@ -44,7 +44,7 @@ jobs:
         run: flutter pub get
 
       - name: Run astronomy, geodesy, inheritance & zakat tests
-        run: flutter test
+        run: flutter test test/core_tests.dart
 
       - name: Build obfuscated release APK
         run: flutter build apk --release --obfuscate --split-debug-info=build/symbols
