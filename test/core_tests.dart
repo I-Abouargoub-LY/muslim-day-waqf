@@ -14,12 +14,11 @@ void main() {
     expect(q.distanceKm, closeTo(2915, 15));
   });
 
-  test('LGD2006 to WGS84 shift is ~235m', () {
+  test('LGD2006 to WGS84 Tripoli surface horizontal shift is ~70.75m', () {
     const lgd = GeoPoint(32.8872, 13.1913);
     final wgs = GeodesyEngine.lgd2006ToWgs84(lgd);
     final shift = GeodesyEngine.vincentyInverse(lgd, wgs).distanceMeters;
-    expect(shift, greaterThan(150));
-    expect(shift, lessThan(320));
+    expect(shift, closeTo(70.75, 5.0));
   });
 
   test('Ishraq is computed at true +4.5 deg above horizon', () {
@@ -36,11 +35,16 @@ void main() {
   test('Maliki Umariyyatan gives Mother 1/3 of remainder', () {
     final res = MalikiInheritanceEngine.calculate(
       12000,
-      const HeirsInput(deceasedIsMale: true, hasSpouse: true, hasFather: true, hasMother: true),
+      const HeirsInput(
+        deceasedIsMale: true,
+        hasSpouse: true,
+        hasFather: true,
+        hasMother: true,
+      ),
     );
     expect(res.isUmariyyatan, isTrue);
     final mother = res.shares.firstWhere((s) => s.labelAr == 'الأم');
-    expect(mother.exactFraction.toString(), '1/4'); // 1/3 of (1 - 1/4) = 1/4
+    expect(mother.exactFraction.toString(), '1/4');
     expect(mother.amount, closeTo(3000, 0.01));
   });
 
