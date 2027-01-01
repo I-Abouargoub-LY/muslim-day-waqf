@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "template": "khatmah_completion",
+  "background": { "color": "#FAF5EC" },
+  "elements": [
+    { "id": "emblem", "type": "image", "x": 152, "y": 24, "w": 96, "h": 96 },
+    { "id": "title", "type": "text", "text": "شهادة إتمام ختمة", "x": 200, "y": 148, "fontSize": 22, "bold": true },
+    { "id": "holder", "type": "text", "bind": "user_name", "x": 200, "y": 200, "fontSize": 18 },
+    { "id": "riwaya", "type": "text", "bind": "riwaya_name", "x": 200, "y": 236, "fontSize": 14 },
+    { "id": "date", "type": "text", "bind": "hijri_date", "x": 200, "y": 270, "fontSize": 12 },
+    { "id": "signature", "type": "qr", "bind": "ed25519_verify_url", "x": 164, "y": 310, "w": 72, "h": 72 }
+  ]
+}

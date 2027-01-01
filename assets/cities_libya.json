@@ -1,0 +1,23 @@
+[
+  { "slug": "tripoli", "name_ar": "طرابلس", "lat": 32.8872, "lon": 13.1913, "alt_m": 18, "wmm2025_dec_deg": 3.46 },
+  { "slug": "benghazi", "name_ar": "بنغازي", "lat": 32.1194, "lon": 20.0868, "alt_m": 12, "wmm2025_dec_deg": 4.21 },
+  { "slug": "misrata", "name_ar": "مصراتة", "lat": 32.3754, "lon": 15.0925, "alt_m": 10, "wmm2025_dec_deg": 3.68 },
+  { "slug": "zawiya", "name_ar": "الزاوية", "lat": 32.7571, "lon": 12.7276, "alt_m": 17, "wmm2025_dec_deg": 3.40 },
+  { "slug": "zliten", "name_ar": "زليتن", "lat": 32.4674, "lon": 14.5687, "alt_m": 15, "wmm2025_dec_deg": 3.61 },
+  { "slug": "khoms", "name_ar": "الخمس", "lat": 32.6486, "lon": 14.2619, "alt_m": 15, "wmm2025_dec_deg": 3.58 },
+  { "slug": "bayda", "name_ar": "البيضاء", "lat": 32.7627, "lon": 21.7551, "alt_m": 623, "wmm2025_dec_deg": 4.36 },
+  { "slug": "derna", "name_ar": "درنة", "lat": 32.7670, "lon": 22.6367, "alt_m": 26, "wmm2025_dec_deg": 4.45 },
+  { "slug": "tobruk", "name_ar": "طبرق", "lat": 32.0836, "lon": 23.9764, "alt_m": 50, "wmm2025_dec_deg": 4.51 },
+  { "slug": "ajdabiya", "name_ar": "أجدابيا", "lat": 30.7554, "lon": 20.2263, "alt_m": 7, "wmm2025_dec_deg": 4.28 },
+  { "slug": "sirte", "name_ar": "سرت", "lat": 31.2089, "lon": 16.5887, "alt_m": 13, "wmm2025_dec_deg": 3.88 },
+  { "slug": "sabha", "name_ar": "سبها", "lat": 27.0377, "lon": 14.4283, "alt_m": 463, "wmm2025_dec_deg": 3.72 },
+  { "slug": "gharyan", "name_ar": "غريان", "lat": 32.1722, "lon": 13.0203, "alt_m": 700, "wmm2025_dec_deg": 3.45 },
+  { "slug": "nalut", "name_ar": "نالوت", "lat": 31.8685, "lon": 10.9812, "alt_m": 620, "wmm2025_dec_deg": 3.22 },
+  { "slug": "zuwara", "name_ar": "زوارة", "lat": 32.9312, "lon": 12.0820, "alt_m": 4, "wmm2025_dec_deg": 3.31 },
+  { "slug": "bani_walid", "name_ar": "بني وليد", "lat": 31.7615, "lon": 13.9942, "alt_m": 230, "wmm2025_dec_deg": 3.55 },
+  { "slug": "kufra", "name_ar": "الكفرة", "lat": 24.1989, "lon": 23.2909, "alt_m": 415, "wmm2025_dec_deg": 4.40 },
+  { "slug": "ghat", "name_ar": "غات", "lat": 24.9647, "lon": 10.1800, "alt_m": 670, "wmm2025_dec_deg": 3.18 },
+  { "slug": "ghadames", "name_ar": "غدامس", "lat": 30.1337, "lon": 9.5007, "alt_m": 357, "wmm2025_dec_deg": 3.10 },
+  { "slug": "marj", "name_ar": "المرج", "lat": 32.4882, "lon": 20.8291, "alt_m": 290, "wmm2025_dec_deg": 4.30 },
+  { "slug": "tarhuna", "name_ar": "ترهونة", "lat": 32.4350, "lon": 13.6332, "alt_m": 420, "wmm2025_dec_deg": 3.51 }
+]

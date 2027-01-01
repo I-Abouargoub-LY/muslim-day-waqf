@@ -1,0 +1,51 @@
+name: muslim_day
+description: "يوم عبادات المسلم — منصة عبادات وفلك وجيوديسيا ومكتبة مرجعية (مرجعية ليبية مالكية)."
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  # Sensors & Location (Automatic 2.5D Astrolabe + Compass + Barometer)
+  sensors_plus: ^6.0.1
+  geolocator: ^13.0.1
+  flutter_compass: ^0.8.0
+  # Offline storage & FTS5 search
+  sqflite: ^2.3.3+1
+  path_provider: ^2.1.4
+  shared_preferences: ^2.3.2
+  # Maps (OpenStreetMap — never caching Google Places)
+  flutter_map: ^7.0.2
+  latlong2: ^0.9.1
+  # Icons & UI
+  phosphor_flutter: ^2.1.0
+  wakelock_plus: ^1.2.8
+  # Audio (on-demand OPUS/M4A packs)
+  just_audio: ^0.9.40
+  # Crypto & Integrity (SHA-256 + Ed25519 signed Awqaf packs)
+  cryptography: ^2.7.0
+  http: ^1.2.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/cities_libya.json
+    - assets/adhkar_schema.sql
+    - assets/certificate_default.json
+  # Keep fonts minimal (single UI family + Qaloon on-demand / core)
+  fonts:
+    - family: Cairo
+      fonts:
+        - asset: assets/fonts/Cairo-Regular.ttf
+        - asset: assets/fonts/Cairo-Bold.ttf
+          weight: 700
