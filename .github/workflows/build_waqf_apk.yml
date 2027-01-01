@@ -26,11 +26,6 @@ jobs:
         run: |
           if [ ! -d "android" ]; then
             flutter create --platforms=android --org ly.waqf.muslimday --project-name muslim_day .
-          fi
-          - name: Ensure Android platform scaffolding exists
-        run: |
-          if [ ! -d "android" ]; then
-            flutter create --platforms=android --org ly.waqf.muslimday --project-name muslim_day .
             rm -f test/widget_test.dart
           fi
 
