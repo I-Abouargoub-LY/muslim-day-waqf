@@ -1,0 +1,60 @@
+name: Build Waqf Android APK (Zero-Ads Verified)
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ "v*" ]
+  workflow_dispatch:
+
+jobs:
+  build-waqf-release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Enforce Waqf Zero-Ads & Zero-Trackers Gate
+        run: |
+          chmod +x ci/waqf_zero_ads_check.sh
+          ./ci/waqf_zero_ads_check.sh
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.24.0"
+          channel: "stable"
+
+      - name: Ensure Android platform scaffolding exists
+        run: |
+          if [ ! -d "android" ]; then
+            flutter create --platforms=android --org ly.waqf.muslimday .
+          fi
+
+      - name: Ensure open-source Cairo (SIL OFL) fonts exist
+        run: |
+          mkdir -p assets/fonts
+          if [ ! -f "assets/fonts/Cairo-Regular.ttf" ]; then
+            curl -fsSL "https://github.com/google/fonts/raw/main/ofl/cairo/Cairo%5Bslnt%2Cwght%5D.ttf" -o assets/fonts/Cairo-Regular.ttf
+            cp assets/fonts/Cairo-Regular.ttf assets/fonts/Cairo-Bold.ttf
+          fi
+
+      - name: Re-run Waqf Zero-Ads Gate after platform generation
+        run: ./ci/waqf_zero_ads_check.sh
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Run astronomy, geodesy, inheritance & zakat tests
+        run: flutter test
+
+      - name: Build obfuscated release APK
+        run: flutter build apk --release --obfuscate --split-debug-info=build/symbols
+
+      - name: Compute official SHA-256 checksum
+        run: sha256sum build/app/outputs/flutter-apk/app-release.apk | tee build/app/outputs/flutter-apk/app-release.apk.sha256
+
+      - name: Upload APK & SHA-256 artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: muslim-day-waqf-apk
+          path: |
+            build/app/outputs/flutter-apk/app-release.apk
+            build/app/outputs/flutter-apk/app-release.apk.sha256
